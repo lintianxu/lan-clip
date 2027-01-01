@@ -3,11 +3,12 @@ set -eu
 
 WIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT_DIR=$(CDPATH= cd -- "$WIN_DIR/.." && pwd)
-VERSION="3.0.0"
+VERSION="3.0.1"
 BUILD_DIR="$ROOT_DIR/build"
 OUT_EXE="$BUILD_DIR/LanClip-v${VERSION}-Windows-x64.exe"
 
 mkdir -p "$BUILD_DIR"
+rm -f "$BUILD_DIR"/LanClip-v*-Windows-x64.exe
 cd "$WIN_DIR"
 
 echo "1/2 下载依赖并运行 Go 单元测试..."

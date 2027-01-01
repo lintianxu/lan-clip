@@ -99,11 +99,11 @@ sequenceDiagram
 
 Grab pre-built binaries for all three platforms from [Releases](https://github.com/lintianxu/lan-clip/releases):
 
-- **macOS (`LanClip-v3.0.0-macOS-universal.zip`)**: Universal App (`局域网快传.app`, ~1.3 MB) for Apple Silicon & Intel (macOS 13+). Click Dock icon to send clipboard; drag files onto the app icon to send files.
+- **macOS (`LanClip-v3.0.1-macOS-universal.zip`)**: Universal App (`局域网快传.app`, ~1.3 MB) for Apple Silicon & Intel (macOS 13+). Click Dock icon to send clipboard; drag files onto the app icon to send files.
   - First launch after download/AirDrop: run `xattr -cr /Applications/局域网快传.app` if quarantined, and allow **Local Network** permission.
-- **Windows (`LanClip-v3.0.0-Windows-x64.exe`)**: Single portable Win32 tray binary (~3.5 MB, Windows 10/11 x64). Left-click tray icon to send clipboard; right-click to send files, switch peers, or toggle receiver.
+- **Windows (`LanClip-v3.0.1-Windows-x64.exe`)**: Single portable Win32 tray binary (~3.5 MB, Windows 10/11 x64). Left-click tray icon to send clipboard; right-click to send files, switch peers, or toggle receiver.
   - First launch: click **More info → Run anyway** on SmartScreen and allow Private Network access in Windows Firewall.
-- **Android (`LanClip-v3.0.0-Android.apk`)**: Native Material app (~7.6 MB, Android 8.0+). Supports sending phone clipboard, multi-file/photo picker, quick text composer box, Android Share Sheet (`ACTION_SEND` / `ACTION_SEND_MULTIPLE`), and foreground receiver toggle.
+- **Android (`LanClip-v3.0.1-Android.apk`)**: Native Material app (~7.6 MB, Android 8.0+). Supports sending phone clipboard, multi-file/photo picker, quick text composer box, Android Share Sheet (`ACTION_SEND` / `ACTION_SEND_MULTIPLE`), and foreground receiver toggle.
 
 ---
 

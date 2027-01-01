@@ -5,7 +5,7 @@ MACOS_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT_DIR=$(CDPATH= cd -- "$MACOS_DIR/.." && pwd)
 APP_NAME="局域网快传"
 OLD_APP_NAME="局域网传文字"
-VERSION="3.0.0"
+VERSION="3.0.1"
 BUILD_DIR="$ROOT_DIR/build"
 APP_BUNDLE="$BUILD_DIR/${APP_NAME}.app"
 ZIP_PATH="$BUILD_DIR/LanClip-v${VERSION}-macOS-universal.zip"
@@ -20,7 +20,8 @@ for arg in "$@"; do
 done
 
 rm -rf "$APP_BUNDLE" "$ZIP_PATH" "$ICONSET_DIR" "$ICNS_PATH" \
-  "$BUILD_DIR/${OLD_APP_NAME}.app" "$BUILD_DIR/LanClip-v2.0.0-macOS-universal.zip"
+  "$BUILD_DIR/${OLD_APP_NAME}.app" "$BUILD_DIR/LanClip-v2.0.0-macOS-universal.zip" \
+  "$BUILD_DIR"/LanClip-v*-macOS-universal.zip
 mkdir -p "$BUILD_DIR" "$ICONSET_DIR"
 
 echo "1/4 生成应用图标..."
@@ -70,9 +71,9 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<'EOF'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>3.0.0</string>
+	<string>3.0.1</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>NSHighResolutionCapable</key>

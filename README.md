@@ -114,9 +114,9 @@ sequenceDiagram
 
 ### 1. 下载对应平台安装包
 前往 [Releases](https://github.com/lintianxu/lan-clip/releases) 下载对应设备的文件（均由 GitHub Actions 自动测试并从源码构建发布）：
-- **Mac**：`LanClip-v3.0.0-macOS-universal.zip`（解压后把 **`局域网快传.app`** 拖入「应用程序」）
-- **Windows**：`LanClip-v3.0.0-Windows-x64.exe`（免安装，双击即运行到右下角托盘）
-- **安卓手机**：`LanClip-v3.0.0-Android.apk`（直接点击安装）
+- **Mac**：`LanClip-v3.0.1-macOS-universal.zip`（解压后把 **`局域网快传.app`** 拖入「应用程序」）
+- **Windows**：`LanClip-v3.0.1-Windows-x64.exe`（免安装，双击即运行到右下角托盘）
+- **安卓手机**：`LanClip-v3.0.1-Android.apk`（直接点击安装）
 
 ### 2. 首次打开的各平台系统提示（仅第一次需要）
 - **macOS**：未购买付费开发者签名，如遇浏览器下载或隔空投送触发“已损坏”或“无法验证开发者”，在终端执行一次：
