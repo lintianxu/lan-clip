@@ -361,6 +361,17 @@ func createTrayIcon() uintptr {
 }
 
 func Run(eng *engine.Engine) error {
+	hMutex, err := windows.CreateMutex(nil, false, u16("Local\\LanClipSingleInstanceMutex"))
+	if err == windows.ERROR_ALREADY_EXISTS {
+		if hMutex != 0 {
+			_ = windows.CloseHandle(hMutex)
+		}
+		return nil
+	}
+	if hMutex != 0 {
+		defer windows.CloseHandle(hMutex)
+	}
+
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
 

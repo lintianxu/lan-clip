@@ -1,6 +1,24 @@
 import AppKit
 import Network
 import Foundation
+import Darwin
+
+private var singleInstanceLockFD: Int32 = -1
+
+private func acquireSingleInstanceLock() -> Bool {
+    let dir = FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent("Library/Application Support/LanClip", isDirectory: true)
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let lockPath = dir.appendingPathComponent("instance.lock").path
+    let fd = open(lockPath, O_CREAT | O_RDWR, mode_t(0o600))
+    if fd < 0 { return true }
+    if flock(fd, LOCK_EX | LOCK_NB) != 0 {
+        close(fd)
+        return false
+    }
+    singleInstanceLockFD = fd
+    return true
+}
 
 // MARK: - Translucent HUD Toast
 
@@ -482,6 +500,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         setupStatusBar()
+        migrateLegacyLaunchAgentIfNeeded()
         engine.start()
         refreshMenu()
 
@@ -788,6 +807,44 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         enterCodeWC.showAndDiscover()
     }
 
+    private func launchAgentPlistPayload() -> [String: Any] {
+        let bundlePath = Bundle.main.bundlePath
+        return [
+            "Label": launchAgentLabel,
+            "ProgramArguments": [
+                "/bin/sh",
+                "-c",
+                "pgrep -u \"$(id -u)\" -x LanClip >/dev/null 2>&1 || /usr/bin/open -g \"$1\"",
+                "_",
+                bundlePath
+            ],
+            "RunAtLoad": true,
+            "LimitLoadToSessionType": "Aqua"
+        ]
+    }
+
+    private func writeLaunchAgentPlist() {
+        let fm = FileManager.default
+        let dir = launchAgentURL.deletingLastPathComponent()
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        if let data = try? PropertyListSerialization.data(fromPropertyList: launchAgentPlistPayload(), format: .xml, options: 0) {
+            try? data.write(to: launchAgentURL, options: .atomic)
+        }
+    }
+
+    private func migrateLegacyLaunchAgentIfNeeded() {
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: launchAgentURL.path),
+              let data = try? Data(contentsOf: launchAgentURL),
+              let obj = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+              let args = obj["ProgramArguments"] as? [String] else {
+            return
+        }
+        if args.first != "/bin/sh" {
+            writeLaunchAgentPlist()
+        }
+    }
+
     @objc private func handleToggleLaunchAtLogin() {
         let fm = FileManager.default
         if fm.fileExists(atPath: launchAgentURL.path) {
@@ -797,20 +854,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
 
-        guard let execPath = Bundle.main.executablePath else { return }
-        let dir = launchAgentURL.deletingLastPathComponent()
-        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
-        let plist: [String: Any] = [
-            "Label": launchAgentLabel,
-            "ProgramArguments": [execPath],
-            "RunAtLoad": true,
-            "LimitLoadToSessionType": "Aqua"
-        ]
-        if let data = try? PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0) {
-            try? data.write(to: launchAgentURL, options: .atomic)
-            refreshMenu()
-            ToastHUD.shared.show("已开启开机自动启动", playSound: false)
-        }
+        writeLaunchAgentPlist()
+        refreshMenu()
+        ToastHUD.shared.show("已开启开机自动启动", playSound: false)
     }
 
     @objc private func handleQuit() {
@@ -823,6 +869,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 @main
 struct LanClipApp {
     static func main() {
+        if !acquireSingleInstanceLock() {
+            exit(0)
+        }
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)
         let delegate = AppDelegate()
